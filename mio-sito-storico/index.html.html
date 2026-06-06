@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mappa Storica Linea del Tempo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <div class="ui-container top-bar">
+        
+        <div class="menu-group">
+            <button id="cat-all" class="main-menu-btn active">🌍 Tutti gli Eventi</button>
+        </div>
+
+        <div class="menu-group">
+            <button id="cat-citta" class="main-menu-btn" data-target="sub-citta">🏛️ Città</button>
+            <div id="sub-citta" class="sub-panel">
+                <button id="sub-cat-capitali">🏰 Capitali Storiche</button>
+                <button id="sub-cat-porti">⚓ Porti Commerciali</button>
+                <button id="sub-cat-fondazioni">🧱 Fondazioni</button>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <button id="cat-guerre" class="main-menu-btn" data-target="sub-guerre">⚔️ Guerre</button>
+            <div id="sub-guerre" class="sub-panel">
+                <button id="sub-cat-battaglie">💥 Battaglie Campali</button>
+                <button id="sub-cat-assedi">🛡️ Assedi</button>
+                <button id="sub-cat-trattati">📜 Trattati di Pace</button>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <button id="cat-natura" class="main-menu-btn" data-target="sub-natura">🌳 Natura</button>
+            <div id="sub-natura" class="sub-panel">
+                <button id="sub-cat-eruzioni">🌋 Eruzioni</button>
+                <button id="sub-cat-terremoti">🌊 Terremoti</button>
+                <button id="sub-cat-carestie">🌾 Carestie</button>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <button id="cat-pestilenze" class="main-menu-btn" data-target="sub-pestilenze">🦠 Pestilenze</button>
+            <div id="sub-pestilenze" class="sub-panel">
+                <button id="sub-cat-epidemie">😷 Focolai Locali</button>
+                <button id="sub-cat-pandemie">💀 Grandi Pandemie</button>
+            </div>
+        </div> 
+
+        <div class="menu-group">
+            <button id="cat-personaggi" class="main-menu-btn" data-target="sub-personaggi">👑 Personaggi</button>
+            <div id="sub-personaggi" class="sub-panel">
+                <button id="sub-cat-monarchi">🏰 Re e Regine</button>
+                <button id="sub-cat-esploratori">⛵ Esploratori</button>
+                <button id="sub-cat-scienziati">📜 Scienziati / Filosofi</button>
+                <button id="sub-cat-pittori">🎨 Pittori</button>
+            </div>
+        </div> 
+
+    </div>
+
+    <div id="timeline-container" class="timeline-compact">
+        
+        <div class="timeline-header">
+            <div class="timeline-filters">
+                <button id="filter-year" class="filter-btn active">ANNO</button>
+                <button id="filter-month" class="filter-btn">MESE</button>
+                <button id="filter-day" class="filter-btn">GIORNO</button>
+            </div>
+            
+            <div class="timeline-controls">
+                <button id="btn-prev" class="nav-arrow">&#9664;</button>
+                <input type="number" id="year-display" min="-3200" max="2026" value="1800">
+                <button id="btn-next" class="nav-arrow">&#9654;</button>
+            </div>
+
+            <div class="timeline-spacer"></div>
+        </div>
+
+        <div class="slider-wrapper">
+            <div class="timeline-ticks"></div> 
+            <input type="range" id="timeline-slider" min="-3200" max="2026" value="1800">
+        </div>
+        
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
+    <script src="js/data.js"></script>
+    <script src="js/pestilenze.js"></script> 
+    <script src="js/eruzioni.js"></script> 
+    <script src="js/pittori.js"></script> 
+    <script src="js/personaggi.js"></script> 
+    
+    <script>
+        // Stato attuale della Timeline
+        let currentMode = 'year'; // 'year', 'month', 'day'
+        let currentYear = 1800;   // Valore iniziale
+
+        const slider = document.getElementById('timeline-slider');
+        const yearDisplay = document.getElementById('year-display');
+        const btnYear = document.getElementById('filter-year');
+        const btnMonth = document.getElementById('filter-month');
+        const btnDay = document.getElementById('filter-day');
+
+        // Funzione principale di aggiornamento logico
+        function updateTimelineLogic() {
+            // Verifica Vincolo Anno 1800 per sbloccare Mesi e Giorni
+            if (currentYear < 1800) {
+                btnMonth.disabled = true;
+                btnDay.disabled = true;
+                if (currentMode !== 'year') {
+                    setMode('year'); // Forza il ritorno ad ANNO se si scende sotto il 1800
+                }
+            } else {
+                btnMonth.disabled = false;
+                btnDay.disabled = false;
+            }
+        }
+
+        // Funzione per cambiare modalità (Anno / Mese / Giorno)
+        function setMode(mode) {
+            currentMode = mode;
+            
+            // Aggiorna le classi CSS attive sui bottoni
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (mode === 'year') {
+                btnYear.classList.add('active');
+                slider.min = -3200;
+                slider.max = 2026;
+                slider.step = 1;
+                slider.value = currentYear;
+            } else if (mode === 'month') {
+                btnMonth.classList.add('active');
+                slider.min = 1;
+                slider.max = 12;
+                slider.step = 1;
+                slider.value = 1; // Default: Gennaio
+            } else if (mode === 'day') {
+                btnDay.classList.add('active');
+                slider.min = 1;
+                slider.max = 365;
+                slider.step = 1;
+                slider.value = 1; // Default: 1° Giorno dell'anno
+            }
+        }
+
+        // Event Listener per i pulsanti di cambio modalità
+        btnYear.addEventListener('click', () => setMode('year'));
+        btnMonth.addEventListener('click', () => setMode('month'));
+        btnDay.addEventListener('click', () => setMode('day'));
+
+        // Event Listener per lo spostamento dello slider (range)
+        slider.addEventListener('input', (e) => {
+            if (currentMode === 'year') {
+                currentYear = parseInt(e.target.value);
+                yearDisplay.value = currentYear;
+                updateTimelineLogic(); 
+            } else {
+                // Gestione dello scorrimento nei singoli mesi o giorni
+                console.log(`Modalità: ${currentMode}, Valore: ${e.target.value}`);
+            }
+        });
+
+        // Event Listener per l'inserimento manuale dell'anno nell'input numerico
+        yearDisplay.addEventListener('change', (e) => {
+            let val = parseInt(e.target.value);
+            // Evita che l'utente inserisca a mano valori fuori range della mappa
+            if (val < -3200) val = -3200;
+            if (val > 2026) val = 2026;
+            
+            currentYear = val;
+            yearDisplay.value = currentYear;
+            slider.value = currentYear;
+            updateTimelineLogic();
+        });
+
+        // Inizializzazione della logica al caricamento
+        updateTimelineLogic();
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

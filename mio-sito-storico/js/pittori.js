@@ -1,0 +1,22 @@
+var databasePersonaggi = [
+    { name: "Cimabue", nascita: 1240, morte: 1302, lat: 43.7696, lng: 11.2558, desc: "Pittore fiorentino, precursore del Rinascimento.", cat: "pittori" },
+    { name: "Giotto", nascita: 1267, morte: 1337, lat: 43.7696, lng: 11.2558, desc: "Rivoluzionò la pittura introducendo lo spazio tridimensionale.", cat: "pittori" },
+    { name: "Sandro Botticelli", nascita: 1445, morte: 1510, lat: 43.7696, lng: 11.2558, desc: "Maestro del Rinascimento fiorentino, noto per la Nascita di Venere.", cat: "pittori" },
+    { name: "Leonardo da Vinci", nascita: 1452, morte: 1519, lat: 43.7696, lng: 11.2558, desc: "Genio universale, simbolo del Rinascimento italiano.", cat: "pittori" },
+    { name: "Michelangelo Buonarroti", nascita: 1475, morte: 1564, lat: 41.9028, lng: 12.4964, desc: "Scultore e pittore, autore della Sistina.", cat: "pittori" },
+    { name: "Raffaello Sanzio", nascita: 1483, morte: 1520, lat: 41.9028, lng: 12.4964, desc: "Protagonista del Rinascimento maturo, celebre per le sue Madonne.", cat: "pittori" },
+    { name: "Caravaggio", nascita: 1571, morte: 1610, lat: 41.9028, lng: 12.4964, desc: "Maestro del chiaroscuro e della drammaticità barocca.", cat: "pittori" },
+    { name: "Artemisia Gentileschi", nascita: 1593, morte: 1653, lat: 41.9028, lng: 12.4964, desc: "Pittrice caravaggesca, icona di forza e talento.", cat: "pittori" },
+    { name: "Diego Velázquez", nascita: 1599, morte: 1660, lat: 40.4168, lng: -3.7038, desc: "Il pittore più importante della corte spagnola del XVII secolo.", cat: "pittori" },
+    { name: "Rembrandt van Rijn", nascita: 1606, morte: 1669, lat: 52.3676, lng: 4.9041, desc: "Maestro dell'età dell'oro olandese, eccelso nel ritratto.", cat: "pittori" },
+    { name: "Francisco Goya", nascita: 1746, morte: 1828, lat: 40.4168, lng: -3.7038, desc: "Ponte tra il classicismo e la pittura moderna.", cat: "pittori" },
+    { name: "Caspar David Friedrich", nascita: 1774, morte: 1840, lat: 51.0504, lng: 13.7373, desc: "Esponente principale del romanticismo tedesco.", cat: "pittori" },
+    { name: "William Turner", nascita: 1775, morte: 1851, lat: 51.5074, lng: -0.1278, desc: "Celebre per le sue atmosfere di luce e paesaggi marini.", cat: "pittori" },
+    { name: "Paul Cézanne", nascita: 1839, morte: 1906, lat: 43.5297, lng: 5.4474, desc: "Post-impressionista che gettò le basi per il cubismo.", cat: "pittori" },
+    { name: "Claude Monet", nascita: 1840, morte: 1926, lat: 49.0747, lng: 1.5316, desc: "Padre dell'impressionismo francese.", cat: "pittori" },
+    { name: "Vincent van Gogh", nascita: 1853, morte: 1890, lat: 43.6758, lng: 4.6278, desc: "Esponente del post-impressionismo, noto per il suo stile visionario.", cat: "pittori" },
+    { name: "Wassily Kandinsky", nascita: 1866, morte: 1944, lat: 48.8358, lng: 2.2241, desc: "Pioniere dell'arte astratta.", cat: "pittori" },
+    { name: "Pablo Picasso", nascita: 1881, morte: 1973, lat: 43.6015, lng: 7.0543, desc: "Rivoluzionario artista, co-fondatore del cubismo.", cat: "pittori" },
+    { name: "Salvador Dalí", nascita: 1904, morte: 1989, lat: 42.2644, lng: 2.9626, desc: "Il genio del surrealismo onirico.", cat: "pittori" },
+    { name: "Andy Warhol", nascita: 1928, morte: 1987, lat: 40.7128, lng: -74.0060, desc: "Figura di spicco della Pop Art americana.", cat: "pittori" }
+];
